@@ -7,6 +7,7 @@ const db = require('./db');
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -18,7 +19,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        secure: false,
+        secure: 'auto',
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
